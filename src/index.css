@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "LINE Seed JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-mono: "LINE Seed JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+
+  --color-marin-50: #f2f9fc;
+  --color-marin-100: #e2f2f8;
+  --color-marin-200: #c7e6f2;
+  --color-marin-300: #99d3e8;
+  --color-marin-400: #5bb8da;
+  --color-marin-500: #1f9bc7;
+  --color-marin-600: #0e7fa8;
+  --color-marin-700: #0c6587;
+  --color-marin-800: #0f526d;
+  --color-marin-900: #124359;
+
+  --color-ink-900: #132533;
+  --color-ink-700: #2f4354;
+  --color-ink-500: #536878;
+  --color-ink-400: #728594;
+
+  --color-surface-canvas: #fafcfe;
+  --color-surface-line: #dceaf2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-canvas);
+    color: var(--color-ink-900);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 90% 420px at 50% -100px, rgba(153, 211, 232, 0.24), transparent 70%),
+      var(--color-surface-canvas);
+  }
+
+  /* Ensure custom element footer spans full width cleanly */
+  csmarin-footer {
+    display: block;
+    width: 100%;
+  }
+
+  /* Smooth focus outlines aligned to brand cyan */
+  :focus-visible {
+    outline: 2px solid #0e7fa8;
+    outline-offset: 2px;
+  }
+}
+
+/* Leaf-shaped rounded motif (葉っぱ形状の角丸) */
+.leaf-shape {
+  border-radius: 24px 6px 24px 6px;
+}
+
+.leaf-shape-sm {
+  border-radius: 14px 4px 14px 4px;
+}
+
+.leaf-shape-btn {
+  border-radius: 16px 5px 16px 5px;
+}
+
+/* Subtle dot-grid accent for editorial form canvas */
+.marin-grid-wash {
+  background-image: radial-gradient(rgba(31, 155, 199, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

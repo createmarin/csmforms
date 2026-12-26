@@ -1,0 +1,42 @@
+# CSM-Forms｜CoreServer (Apache) Configuration
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Block direct HTTP access to secret/local PHP files, templates, and hidden files
+<FilesMatch "(\.local\.php$|\.local\.php\.example$|\.env|^\.|composer\.(json|lock)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Enforce HTTPS behind Cloudflare / CoreServer
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Explicitly deny access to turnstile secret file via rewrite as well
+  RewriteRule ^api/turnstile-secret\.local\.php$ - [F,L]
+
+  # Map POST /api/verify-turnstile to PHP endpoint
+  RewriteRule ^api/verify-turnstile/?$ api/verify-turnstile.php [QSA,L]
+
+  # Serve existing static files and directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback for /<formId>, /history, /admin, etc.
+  RewriteRule ^ index.html [L]
+</IfModule>

@@ -1,0 +1,6 @@
+{
+  "name": "CSM-Forms",
+  "description": "クリエイティブスタジオ眞凛（CREATIVE STUDIO MARIN）の公式フォーム専用サイト。応援メッセージ・お問い合わせ・期間限定企画への応募をCSM-IDで安全に受け付けます。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
